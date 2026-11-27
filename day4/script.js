@@ -27,18 +27,18 @@ function updateCounts() {
     }
 }
 
-noteText.addEventListener("input", function () {
+noteText.addEventListener("input",() => {
     updateCounts();
     localStorage.setItem("noteDraft", noteText.value);
 });
 
-clearBtn.addEventListener("click", function () {
+clearBtn.addEventListener("click",() => {
     noteText.value = "";
     updateCounts();
     localStorage.removeItem("noteDraft");
 });
 
-noteText.addEventListener("keydown", function (event) {
+noteText.addEventListener("keydown",(event) => {
     if (event.key === "Escape") {
         noteText.value = "";
         updateCounts();
@@ -46,7 +46,7 @@ noteText.addEventListener("keydown", function (event) {
     }
 });
 
-themeToggle.addEventListener("click", function () {
+themeToggle.addEventListener("click",() => {
     document.body.classList.toggle("dark");
 
     if (document.body.classList.contains("dark")) {
